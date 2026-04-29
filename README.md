@@ -15,6 +15,14 @@ docker compose up --build
 - backend OpenAPI: http://localhost:8000/docs
 - healthcheck: http://localhost:8000/api/health
 
+С другого устройства в той же сети открывайте по IP машины, где запущен Docker:
+
+```text
+http://<IP-адрес-сервера>:5173
+```
+
+Frontend автоматически будет обращаться к backend по тому же хосту на порту `8000`, например `http://<IP-адрес-сервера>:8000`.
+
 Если нужно пересоздать seed-данные с нуля:
 
 ```bash

@@ -1,6 +1,9 @@
 import type { Analysis, BusinessProcess, Department, Initiative } from "./types";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL;
+const browserApiBase =
+  typeof window !== "undefined" ? `${window.location.protocol}//${window.location.hostname}:8000` : "http://localhost:8000";
+const API_BASE = configuredApiBase || browserApiBase;
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
