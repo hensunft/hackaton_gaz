@@ -1,0 +1,623 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Arial", "Helvetica", sans-serif;
+  color: #090909;
+  background: #ffffff;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 6vh 2vw 13vh;
+  overflow: hidden;
+}
+
+.blob {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(1px);
+  opacity: 0.78;
+}
+
+.blob-blue {
+  top: -11rem;
+  left: -6rem;
+  width: 44rem;
+  height: 26rem;
+  border-radius: 0 0 22rem 0;
+  background: #a8bbe4;
+}
+
+.blob-violet {
+  top: -4rem;
+  right: -3rem;
+  width: 36rem;
+  height: 25rem;
+  border-radius: 0 0 0 18rem;
+  background: #cbb5ff;
+}
+
+.blob-coral {
+  bottom: -8rem;
+  left: -4rem;
+  width: 31rem;
+  height: 20rem;
+  border-radius: 0 15rem 0 0;
+  background: #eda3a3;
+}
+
+.topbar,
+.stage,
+.bottom-nav,
+.floating-brand,
+.add-project {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.developer-link {
+  justify-self: start;
+  margin-left: 3.2rem;
+  border: 0;
+  background: transparent;
+  color: #3045bb;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.health {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #3045bb;
+  font-size: 0.9rem;
+}
+
+.stage {
+  min-height: 64vh;
+}
+
+.catalog-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.6rem;
+}
+
+.assistant-search,
+.sort-control {
+  display: flex;
+  align-items: center;
+  min-height: 5.7rem;
+  padding: 0 2.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 2.4rem;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 14px 28px rgba(60, 60, 90, 0.14);
+}
+
+.assistant-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+}
+
+.sort-control {
+  position: relative;
+  justify-content: center;
+}
+
+.sort-control select,
+.filters-row select,
+.admin-form select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #111;
+}
+
+.sort-control select {
+  width: 100%;
+  appearance: none;
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 2rem 1rem;
+}
+
+.filters-row select,
+.filters-row input {
+  min-height: 2.7rem;
+  padding: 0 1rem;
+  border: 0;
+  outline: 0;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 16px rgba(70, 70, 95, 0.11);
+}
+
+.catalog-panel,
+.admin-form,
+.metric-info,
+.dashboard-page,
+.assistant-page,
+.history-page {
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 1.7rem;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset -14px -8px 20px rgba(120, 120, 135, 0.2), 0 18px 36px rgba(60, 60, 80, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.initiative-row {
+  margin-bottom: 1.4rem;
+}
+
+.initiative-head {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) repeat(4, minmax(8rem, 0.18fr));
+  gap: 1rem;
+  align-items: center;
+}
+
+.initiative-head.compact {
+  grid-template-columns: minmax(14rem, 1fr) repeat(4, minmax(7rem, 0.18fr));
+}
+
+.initiative-head h2 {
+  margin: 0;
+  min-height: 3.8rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  border-radius: 1rem;
+  background: #bebebe;
+  box-shadow: 0 5px 9px rgba(70, 70, 80, 0.2);
+  font-size: 1.1rem;
+}
+
+.initiative-title {
+  min-height: 4rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #bebebe;
+  box-shadow: 0 5px 9px rgba(70, 70, 80, 0.2);
+  text-align: left;
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+}
+
+.metric-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 4rem;
+  min-width: 7.2rem;
+  padding: 0 1rem;
+  border-radius: 0.9rem;
+  background: #c7c7c7;
+  box-shadow: 0 5px 9px rgba(70, 70, 80, 0.2);
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+}
+
+.initiative-body,
+.formula-card,
+.assistant-card,
+.report,
+.history-item,
+.details-main,
+.details-side {
+  margin-top: 1rem;
+  padding: 1.4rem 1.7rem;
+  border-radius: 1.2rem;
+  background: rgba(238, 238, 238, 0.95);
+  box-shadow: 0 8px 18px rgba(70, 70, 90, 0.12);
+}
+
+.initiative-body p {
+  margin: 0 0 1.4rem;
+  min-height: 2.6rem;
+  font-size: 1.15rem;
+}
+
+.initiative-meta,
+.metric-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.initiative-meta span:not(.risk-badge) {
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.risk-badge {
+  display: inline-flex;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.8rem;
+  background: #d8d8d8;
+  font-weight: 700;
+}
+
+.risk-low {
+  background: #dff1e2;
+}
+
+.risk-medium {
+  background: #fff0c6;
+}
+
+.risk-high {
+  background: #ffd5d5;
+}
+
+.more-link,
+.pager button,
+.submit-link,
+.history-head button,
+.inline-add {
+  border: 0;
+  background: transparent;
+  color: #3045bb;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20vw;
+  margin-top: 1rem;
+  color: #0b0b0b;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  display: flex;
+  gap: 0.8rem;
+  transform: translateX(-50%);
+  padding: 0.7rem;
+  border-radius: 1.7rem;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 28px rgba(60, 60, 80, 0.12);
+}
+
+.bottom-nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 7.5rem;
+  justify-content: center;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 1.2rem;
+  background: rgba(245, 245, 245, 0.88);
+}
+
+.bottom-nav button.active {
+  background: #ffd4d4;
+}
+
+.floating-brand {
+  position: fixed;
+  right: 4vw;
+  bottom: 4.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.2rem 2rem;
+  border-radius: 5rem 0 0 0;
+  background: rgba(121, 184, 255, 0.62);
+  font-size: 1.15rem;
+}
+
+.add-project {
+  position: fixed;
+  left: 2.2rem;
+  bottom: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.7rem;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.add-project svg {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.8rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(70, 70, 90, 0.2);
+}
+
+.search-watermark {
+  display: none;
+}
+
+.stats-strip,
+.metric-tabs,
+.admin-head {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) repeat(4, minmax(7rem, 0.16fr));
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.stats-strip div,
+.stats-strip button,
+.metric-tabs > *,
+.admin-head input {
+  min-height: 4rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 1rem;
+  background: rgba(245, 245, 245, 0.95);
+  box-shadow: 0 5px 9px rgba(70, 70, 80, 0.16);
+}
+
+.stats-strip div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stats-strip strong {
+  font-size: 1.6rem;
+}
+
+.metric-title {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.formula-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.75fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.formula-card h2,
+.report h2,
+.history-page h2 {
+  margin: 0 0 1rem;
+}
+
+.formula-card h2 span {
+  font-weight: 400;
+}
+
+.formula {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 3vw, 2.9rem);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.4fr);
+  gap: 1rem;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.6rem 1rem;
+}
+
+.detail-list dt {
+  font-weight: 800;
+}
+
+.small-card {
+  margin: 0.7rem 0;
+  padding: 0.9rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.admin-page h2 {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.admin-head {
+  position: relative;
+  z-index: 1;
+  padding: 0 2rem;
+}
+
+.admin-form {
+  min-height: 50vh;
+}
+
+.admin-form label {
+  display: block;
+  margin-bottom: 1.2rem;
+  font-size: 1.1rem;
+}
+
+.admin-form textarea,
+.assistant-card textarea {
+  width: 100%;
+  min-height: 13rem;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  border: 0;
+  border-radius: 1.5rem;
+  outline: 0;
+  background: #ffffff;
+  resize: vertical;
+}
+
+.submit-link {
+  float: right;
+  font-size: 1.1rem;
+}
+
+.assistant-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.assistant-card textarea {
+  min-height: 8rem;
+  margin: 0;
+}
+
+.assistant-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.4rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #c7c7c7;
+  font-weight: 800;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.dataset,
+.final-report {
+  white-space: pre-wrap;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.final-report {
+  max-height: 32rem;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.empty-state,
+.error-state {
+  padding: 1.2rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.76);
+  font-weight: 700;
+}
+
+.error-state {
+  color: #9a1f1f;
+}
+
+.inline-add {
+  margin: 1rem 0 0 2rem;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 4vh 1rem 9rem;
+  }
+
+  .topbar,
+  .catalog-tools,
+  .initiative-head,
+  .initiative-head.compact,
+  .stats-strip,
+  .metric-tabs,
+  .admin-head,
+  .formula-card,
+  .details-grid,
+  .assistant-card,
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .developer-link,
+  .health {
+    justify-self: center;
+    margin: 0;
+  }
+
+  .filters-row {
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 1rem;
+  }
+
+  .bottom-nav {
+    width: calc(100vw - 1rem);
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .floating-brand {
+    display: none;
+  }
+}
