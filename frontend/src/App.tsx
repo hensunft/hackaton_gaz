@@ -3,7 +3,6 @@ import { Activity, BarChart3, Bot, Database, FilePlus2, Home, Search } from "luc
 import { api } from "./api";
 import { AssistantPage } from "./components/AssistantPage";
 import { Dashboard } from "./components/Dashboard";
-import { InitiativeDetails } from "./components/InitiativeDetails";
 import { InitiativeTable } from "./components/InitiativeTable";
 import { Layout } from "./components/Layout";
 import { MetricInfoPage } from "./components/MetricInfoPage";
@@ -24,7 +23,19 @@ export function App() {
   const [health, setHealth] = useState("...");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState("id");
-  const [filters, setFilters] = useState({ source_type: "", business_area: "", status: "", risk_level: "", npv_min: "", pi_min: "", dpp_max: "", arr_min: "" });
+  const [filters, setFilters] = useState({
+    source_type: "",
+    department: "",
+    business_area: "",
+    business_process: "",
+    status: "",
+    risk_level: "",
+    task_type: "",
+    npv_min: "",
+    pi_min: "",
+    dpp_max: "",
+    arr_min: ""
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -84,6 +95,7 @@ export function App() {
       {page === "catalog" && (
         <InitiativeTable
           initiatives={initiatives}
+          departments={departments}
           processes={processes}
           query={query}
           setQuery={setQuery}

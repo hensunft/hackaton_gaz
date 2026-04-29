@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Bot, Send } from "lucide-react";
 import { api } from "../api";
 import type { Analysis } from "../types";
+import { AssistantForm } from "./AssistantForm";
 import { AnalysisReport } from "./AnalysisReport";
 
 export function AssistantPage({ onComplete }: { onComplete: (analysis: Analysis) => void }) {
@@ -27,18 +27,7 @@ export function AssistantPage({ onComplete }: { onComplete: (analysis: Analysis)
 
   return (
     <section className="assistant-page">
-      <div className="assistant-card">
-        <Bot size={34} />
-        <textarea
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Опишите бизнес-задачу: например, клиенты быстро бросают трубку, не дожидаясь ответа оператора..."
-        />
-        <button disabled={loading || query.length < 5} onClick={submit}>
-          <Send size={20} />
-          {loading ? "Анализ выполняется..." : "Спросить ИИ-ассистента"}
-        </button>
-      </div>
+      <AssistantForm query={query} setQuery={setQuery} loading={loading} onSubmit={submit} />
       {loading && <div className="empty-state">Ollama может отвечать медленно. В демо выполняется только один анализ за раз.</div>}
       {error && <div className="error-state">{error}</div>}
       {analysis && <AnalysisReport analysis={analysis} />}

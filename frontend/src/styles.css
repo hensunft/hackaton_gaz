@@ -163,7 +163,7 @@ button {
 
 .filters-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0 2rem 1rem;
 }
@@ -459,6 +459,25 @@ button {
   gap: 1rem;
 }
 
+.dashboard-summaries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.summary-block {
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: rgba(238, 238, 238, 0.92);
+  box-shadow: 0 6px 12px rgba(70, 70, 90, 0.1);
+}
+
+.summary-block h3,
+.summary-block p {
+  margin: 0 0 0.55rem;
+}
+
 .detail-list {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
@@ -609,6 +628,10 @@ button {
   .filters-row {
     grid-template-columns: 1fr 1fr;
     margin: 0 0 1rem;
+  }
+
+  .dashboard-summaries {
+    grid-template-columns: 1fr;
   }
 
   .bottom-nav {
